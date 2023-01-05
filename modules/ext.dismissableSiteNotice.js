@@ -10,7 +10,7 @@
 
 	// If the user has the notice dismissal cookie set, exit.
 	if ( mw.cookie.get( cookieName ) === siteNoticeId ) {
-		return;
+		return;g
 	}
 
 	// Otherwise, show the notice ...
@@ -27,7 +27,7 @@
 					e.type === 'click' ||
 					e.type === 'keypress' && e.which === 13
 				) {
-					$(this).closest('.mw-dismissable-notice').hide();
+					$( this ).closest( '.mw-dismissable-notice' ).hide();
 					mw.cookie.set(cookieName, siteNoticeId, 30 * 24 * 60 * 60);
 				}
 			} );

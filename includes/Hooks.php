@@ -1,6 +1,12 @@
 <?php
 
-class DismissableSiteNoticeHooks {
+namespace MediaWiki\Extension\DismissableSiteNotice;
+
+use Html;
+use Skin;
+use Xml;
+
+class Hooks {
 
 	/**
 	 * @param string &$notice
@@ -9,6 +15,12 @@ class DismissableSiteNoticeHooks {
 	 */
 	public static function onSiteNoticeAfter( string &$notice, Skin $skin ) {
 		global $wgMajorSiteNoticeID, $wgDismissableSiteNoticeForAnons;
+		if ( method_exists( $skin, 'getVersion' ) ) {
+			// does the skin support versioning and if so does it provide dismissable site notices?
+			if ( $skin->getVersion() === 2 ) {
+				return;
+			}
+		}
 
 		if ( !$notice ) {
 			return;
