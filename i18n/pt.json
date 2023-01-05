@@ -1,10 +1,12 @@
 {
 	"@metadata": {
 		"authors": [
+			"Athena in Wonderland",
 			"Hamilton Abreu",
-			"Malafaya"
+			"Malafaya",
+			"Opraco"
 		]
 	},
-	"sitenotice_close": "ignorar",
-	"sitenotice-desc": "Permite aos utilizadores fecharem a notificação do site"
+	"sitenotice_close": "ocultar",
+	"sitenotice-desc": "Permite que os utilizadores fechem a notificação do sítio"
 }

@@ -1,5 +1,4 @@
-( function ( mw, $ ) {
-	'use strict';
+( function () {
 
 	var cookieName = 'dismissSiteNotice',
 		siteNoticeId = mw.config.get( 'wgSiteNoticeId' );
@@ -19,14 +18,19 @@
 
 	// ... and enable the dismiss button.
 	$( function () {
+		// eslint-disable-next-line no-jquery/no-global-selector
 		$( '.mw-dismissable-notice-close' )
 			.css( 'visibility', 'visible' )
 			.find( 'a' )
-				.click( function ( e ) {
-					e.preventDefault();
-					$( this ).closest( '.mw-dismissable-notice' ).hide();
-					mw.cookie.set( cookieName, siteNoticeId );
-				} );
+			.on( 'click keypress', function ( e ) {
+				if (
+					e.type === 'click' ||
+					e.type === 'keypress' && e.which === 13
+				) {
+					$(this).closest('.mw-dismissable-notice').hide();
+					mw.cookie.set(cookieName, siteNoticeId, 30 * 24 * 60 * 60);
+				}
+			} );
 	} );
 
-}( mediaWiki, jQuery ) );
+}() );

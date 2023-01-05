@@ -1,24 +1,27 @@
 {
 	"name": "DismissableSiteNotice",
-	"version": "1.1.3",
+	"version": "1.1.4",
 	"author": [
 		"Brion Vibber",
-		"Kevin Israel",
-		"Dror S. [FFS]"
+		"Kevin Israel"
 	],
 	"url": "https://www.mediawiki.org/wiki/Extension:DismissableSiteNotice",
 	"descriptionmsg": "sitenotice-desc",
-	"license-name": "GPL-2.0+",
+	"license-name": "GPL-2.0-or-later",
 	"type": "other",
 	"config": {
-		"MajorSiteNoticeID": 1,
-		"DismissableSiteNoticeForAnons": false,
-		"DismissableSiteNoticeCloseIcon": false
+		"MajorSiteNoticeID": {
+			"value": 1
+		},
+		"DismissableSiteNoticeForAnons": {
+			"value": false
+		},
+		"DismissableSiteNoticeCloseIcon": {
+			"value": false
+		}
 	},
 	"Hooks": {
-		"SiteNoticeAfter": [
-			"DismissableSiteNoticeHooks::onSiteNoticeAfter"
-		]
+		"SiteNoticeAfter": "DismissableSiteNoticeHooks::onSiteNoticeAfter"
 	},
 	"MessagesDirs": {
 		"DismissableSiteNotice": [
@@ -42,8 +45,7 @@
 			"targets": [
 				"desktop",
 				"mobile"
-			],
-			"position": "top"
+			]
 		}
 	},
 	"ResourceFileModulePaths": {
@@ -51,7 +53,10 @@
 		"remoteExtPath": "DismissableSiteNotice/modules"
 	},
 	"AutoloadClasses": {
-		"DismissableSiteNoticeHooks": "DismissableSiteNotice.hooks.php"
+		"DismissableSiteNoticeHooks": "includes/DismissableSiteNoticeHooks.php"
 	},
-	"manifest_version": 1
+	"manifest_version": 2,
+	"requires": {
+		"MediaWiki": ">= 1.29.0"
+	}
 }

@@ -2,10 +2,13 @@
 	"@metadata": {
 		"authors": [
 			"Eduardo.mps",
+			"Felipe L. Ewald",
 			"Jesielt",
-			"555"
+			"Opraco",
+			555
 		]
 	},
-	"sitenotice_close": "ignorar",
+	"sitenotice_close": "ocultar",
+	"sitenotice_close-brackets": "[$1]",
 	"sitenotice-desc": "Permite que os usuários ocultem o banner de avisos"
 }
