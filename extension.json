@@ -1,9 +1,11 @@
 {
 	"name": "DismissableSiteNotice",
+	"namemsg": "sitenotice-extensionname",
 	"version": "1.1.4",
 	"author": [
 		"Brion Vibber",
-		"Kevin Israel"
+		"Kevin Israel",
+		"Dror S."
 	],
 	"url": "https://www.mediawiki.org/wiki/Extension:DismissableSiteNotice",
 	"descriptionmsg": "sitenotice-desc",
@@ -21,7 +23,12 @@
 		}
 	},
 	"Hooks": {
-		"SiteNoticeAfter": "MediaWiki\\Extension\\DismissableSiteNotice\\Hooks::onSiteNoticeAfter"
+		"SiteNoticeAfter": "main"
+	},
+	"HookHandlers": {
+		"main": {
+			"class": "MediaWiki\\Extension\\DismissableSiteNotice\\Hooks"
+		}
 	},
 	"MessagesDirs": {
 		"DismissableSiteNotice": [
@@ -34,18 +41,10 @@
 			"dependencies": [
 				"mediawiki.cookie",
 				"mediawiki.util"
-			],
-			"targets": [
-				"desktop",
-				"mobile"
 			]
 		},
 		"ext.dismissableSiteNotice.styles": {
-			"styles": "ext.dismissableSiteNotice.css",
-			"targets": [
-				"desktop",
-				"mobile"
-			]
+			"styles": "ext.dismissableSiteNotice.less"
 		}
 	},
 	"ResourceFileModulePaths": {
@@ -57,6 +56,6 @@
 	},
 	"manifest_version": 2,
 	"requires": {
-		"MediaWiki": ">= 1.34.0"
+		"MediaWiki": ">= 1.43.0"
 	}
 }
